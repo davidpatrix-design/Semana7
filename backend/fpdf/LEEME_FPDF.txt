@@ -1,0 +1,4 @@
+Coloca aquí dentro (backend/fpdf/):
+- fpdf.php
+- carpeta font/
+Descárgalo desde http://www.fpdf.org/

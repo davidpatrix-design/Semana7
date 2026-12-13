@@ -1,0 +1,190 @@
+.hoja-factura {
+  max-width: 820px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 28px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  border: 1px solid #d1d5db;
+}
+.top-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  border: 1px solid #cbd5e1;
+}
+.box-empresa {
+  padding: 14px;
+  border-right: 1px solid #cbd5e1;
+}
+.box-factura {
+  padding: 14px;
+}
+.box-factura h2 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  color: #111827;
+}
+.input-titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  border: none;
+  padding: 2px 0;
+  width: 100%;
+}
+.input-subtitulo {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1f2937;
+  border: none;
+  padding: 2px 0 6px;
+  width: 100%;
+}
+.linea-dato {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #4b5563;
+  margin-bottom: 2px;
+}
+.linea-dato span {
+  white-space: nowrap;
+}
+.linea-dato input {
+  border: none;
+  font-size: 0.78rem;
+  color: #4b5563;
+  padding: 1px 4px;
+  width: 100%;
+}
+.meta-fila {
+  display: flex;
+  align-items: center;
+  font-size: 0.78rem;
+  margin-bottom: 3px;
+}
+.meta-lbl {
+  width: 95px;
+  font-weight: 700;
+  color: #374151;
+}
+.meta-fila input {
+  border: none;
+  font-size: 0.78rem;
+  padding: 1px 4px;
+  width: 100%;
+}
+.seccion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+.seccion-titulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 14px 0 6px;
+}
+.seccion-header .seccion-titulo {
+  margin: 0 0 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.tabla-grid td, .tabla-detalle td, .tabla-detalle th, .tabla-pago td, .tabla-pago th {
+  border: 1px solid #cbd5e1;
+  padding: 5px 7px;
+}
+.tabla-grid td.lbl {
+  font-weight: 700;
+  width: 110px;
+  background: #fafafa;
+}
+.tabla-grid input, .tabla-detalle input, .tabla-pago input {
+  width: 100%;
+  border: none;
+  font-size: 0.82rem;
+  padding: 2px 4px;
+  background: transparent;
+}
+.tabla-grid input:focus, .tabla-detalle input:focus, .tabla-pago input:focus, .linea-dato input:focus, .meta-fila input:focus {
+  outline: 1px solid #93c5fd;
+  background: #eff6ff;
+}
+.tabla-detalle thead th, .tabla-pago thead th {
+  background-color: #263244;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}
+.right { text-align: right !important; }
+.center { text-align: center !important; }
+.bold { font-weight: 700; }
+.input-centro { text-align: center !important; }
+
+.totales-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.tabla-totales {
+  width: 340px;
+}
+.tabla-totales td {
+  border: 1px solid #cbd5e1;
+  padding: 5px 8px;
+  font-size: 0.8rem;
+}
+.input-propina {
+  width: 75px;
+  text-align: right;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 0.8rem;
+}
+.fila-total-oscuro td {
+  background-color: #263244;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 8px;
+}
+.btn-add {
+  background: #263244;
+  color: #fff;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.btn-del {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.acciones {
+  margin-top: 20px;
+  text-align: right;
+}
+.btn-pdf {
+  background-color: #263244;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-pdf:hover {
+  background-color: #1e293b;
+}

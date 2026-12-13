@@ -1,0 +1,134 @@
+<div class="hoja-factura">
+  <!-- Cabecera superior: Empresa + Factura -->
+  <div class="top-grid">
+    <div class="box-empresa">
+      <input class="input-titulo" [(ngModel)]="empresa_nombre">
+      <input class="input-subtitulo" [(ngModel)]="empresa_razon">
+      <div class="linea-dato"><span>Dirección:</span> <input [(ngModel)]="empresa_dir"></div>
+      <div class="linea-dato"><span>Teléfono:</span> <input [(ngModel)]="empresa_tel"></div>
+      <div class="linea-dato"><span>Correo:</span> <input [(ngModel)]="empresa_correo"></div>
+      <div class="linea-dato"><span>Obligado a llevar contabilidad:</span> <input [(ngModel)]="empresa_contab"></div>
+    </div>
+
+    <div class="box-factura">
+      <h2>FACTURA</h2>
+      <div class="meta-fila"><span class="meta-lbl">RUC:</span> <input [(ngModel)]="ruc_emisor"></div>
+      <div class="meta-fila"><span class="meta-lbl">No.:</span> <input [(ngModel)]="num_factura"></div>
+      <div class="meta-fila"><span class="meta-lbl">Emisión:</span> <input [(ngModel)]="fecha_emision"></div>
+      <div class="meta-fila"><span class="meta-lbl">Ambiente:</span> <input [(ngModel)]="ambiente"></div>
+      <div class="meta-fila"><span class="meta-lbl">Tipo emisión:</span> <input [(ngModel)]="tipo_emision"></div>
+      <div class="meta-fila"><span class="meta-lbl">Estado:</span> <input [(ngModel)]="estado"></div>
+    </div>
+  </div>
+
+  <!-- Datos del cliente -->
+  <h3 class="seccion-titulo">Datos del cliente</h3>
+  <table class="tabla-grid">
+    <tr>
+      <td class="lbl">Cliente:</td>
+      <td><input [(ngModel)]="cliente_nombre"></td>
+      <td class="lbl">Identificación:</td>
+      <td><input [(ngModel)]="cliente_id"></td>
+    </tr>
+    <tr>
+      <td class="lbl">Dirección:</td>
+      <td><input [(ngModel)]="cliente_dir"></td>
+      <td class="lbl">Teléfono:</td>
+      <td><input [(ngModel)]="cliente_tel"></td>
+    </tr>
+    <tr>
+      <td class="lbl">Correo:</td>
+      <td colspan="3"><input [(ngModel)]="cliente_correo"></td>
+    </tr>
+  </table>
+
+  <!-- Detalle de factura -->
+  <div class="seccion-header">
+    <h3 class="seccion-titulo">Detalle de factura</h3>
+    <button type="button" class="btn-add" (click)="agregarItem()">+ Fila</button>
+  </div>
+
+  <table class="tabla-detalle">
+    <thead>
+      <tr>
+        <th style="width: 11%;">Código</th>
+        <th style="width: 40%;">Descripción</th>
+        <th style="width: 9%;">Cant.</th>
+        <th style="width: 13%;">P. unitario</th>
+        <th style="width: 12%;">Descuento</th>
+        <th style="width: 11%;">Subtotal</th>
+        <th style="width: 4%;"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items; let i = index">
+        <td><input [(ngModel)]="item.codigo"></td>
+        <td><input [(ngModel)]="item.descripcion"></td>
+        <td class="center"><input type="number" min="0" [(ngModel)]="item.cantidad" (input)="recalcular()"></td>
+        <td class="right"><input type="number" min="0" step="0.01" [(ngModel)]="item.precio_unitario" (input)="recalcular()"></td>
+        <td class="right"><input type="number" min="0" step="0.01" [(ngModel)]="item.descuento" (input)="recalcular()"></td>
+        <td class="right bold">${{ item.subtotal | number:'1.2-2' }}</td>
+        <td class="center"><button type="button" class="btn-del" (click)="quitarItem(i)">x</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Totales -->
+  <div class="totales-wrap">
+    <table class="tabla-totales">
+      <tr>
+        <td>Subtotal IVA 13%</td>
+        <td class="right">${{ sub_iva_13 | number:'1.2-2' }}</td>
+      </tr>
+      <tr>
+        <td>Subtotal IVA 0%</td>
+        <td class="right">${{ sub_iva_0 | number:'1.2-2' }}</td>
+      </tr>
+      <tr>
+        <td>Subtotal sin impuestos</td>
+        <td class="right">${{ sub_sin_imp | number:'1.2-2' }}</td>
+      </tr>
+      <tr>
+        <td>Descuento</td>
+        <td class="right">${{ descuento_tot | number:'1.2-2' }}</td>
+      </tr>
+      <tr>
+        <td>IVA 13%</td>
+        <td class="right">${{ iva_13 | number:'1.2-2' }}</td>
+      </tr>
+      <tr>
+        <td>Propina</td>
+        <td class="right"><input class="input-propina" type="number" min="0" step="0.01" [(ngModel)]="propina" (input)="recalcular()"></td>
+      </tr>
+      <tr class="fila-total-oscuro">
+        <td>VALOR TOTAL</td>
+        <td class="right">${{ valor_total | number:'1.2-2' }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Forma de pago -->
+  <h3 class="seccion-titulo">Forma de pago</h3>
+  <table class="tabla-pago">
+    <thead>
+      <tr>
+        <th style="width: 58%;">Forma de pago</th>
+        <th style="width: 24%;">Valor</th>
+        <th style="width: 18%;">Plazo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input [(ngModel)]="forma_pago"></td>
+        <td class="right">${{ valor_pago | number:'1.2-2' }}</td>
+        <td class="center"><input class="input-centro" [(ngModel)]="plazo_pago"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="acciones">
+    <button type="button" class="btn-pdf" [disabled]="descargando" (click)="generarPDF()">
+      {{ descargando ? 'Generando PDF...' : 'Descargar Factura PDF' }}
+    </button>
+  </div>
+</div>
